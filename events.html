@@ -1,3 +1,7 @@
+
+events.html
+
+100%
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -745,6 +749,67 @@
         display: inline-flex !important;
       }
     }
+
+    /* Responsive Mobile Overflow Fix */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    .venue-select, .sort-select {
+      max-width: 100%;
+      min-width: 0;
+    }
+    .stay-date-col {
+      min-width: 0;
+    }
+    .stay-date-input {
+      min-width: 0;
+      max-width: 100%;
+    }
+    @media (max-width: 720px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-actions {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .nav-btn, .nav-text-concierge-link {
+        font-size: 0.68rem !important;
+        padding: 5px 10px !important;
+      }
+    }
+    @media (max-width: 600px) {
+      .page-wrapper {
+        padding: 16px 12px 48px 12px;
+      }
+      .filter-panel {
+        padding: 14px;
+      }
+      .stay-date-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 12px;
+      }
+      .stay-reset-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 38px;
+      }
+      .venue-filter-wrap {
+        width: 100%;
+      }
+      .venue-select {
+        flex: 1;
+        width: 100%;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -3627,7 +3692,7 @@
 
         if (catKey === 'sports') {
           return catRaw.includes('sport') || catRaw.includes('outdoors') ||
-                 /(hockey|baseball|stingrays|riverdogs|marathon|5k|bridge run|turkey trot|tennis)/.test(text);
+                 / (hockey|baseball|stingrays|riverdogs|marathon|5k|bridge run|turkey trot|tennis) /.test(text);
         }
 
         if (catKey === 'food') {
@@ -4030,3 +4095,4 @@
   </script>
 </body>
 </html>
+Displaying events.html.
