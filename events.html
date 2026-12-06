@@ -884,6 +884,88 @@ events.html
       }
     }
 
+
+
+    /* Fix iOS Date Input Width + Uniform 3-Dropdown Layout */
+    .stay-date-box {
+      overflow: hidden;
+    }
+    .stay-date-col {
+      min-width: 0 !important;
+      overflow: hidden;
+    }
+    .stay-date-input {
+      display: block !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .filter-dropdowns-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--p-border-light, var(--brand-border-light, #ECE8E0));
+    }
+    .filter-dropdown-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .filter-dropdown-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--p-sage, var(--brand-secondary, #708771));
+      white-space: nowrap;
+    }
+    .filter-dropdown-select {
+      width: 100%;
+      height: 38px;
+      background: #FAF8F5;
+      border: 1px solid var(--p-border, #E2DDD3);
+      border-radius: 7px;
+      padding: 0 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--p-text, #232A25);
+      outline: none;
+      cursor: pointer;
+      box-sizing: border-box;
+      min-width: 0;
+    }
+    .filter-dropdown-select:focus {
+      border-color: var(--p-gold, var(--brand-accent, #C5A059));
+    }
+    @media (max-width: 720px) {
+      .stay-date-box {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 8px !important;
+        padding: 12px !important;
+      }
+      .stay-reset-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+      .filter-dropdowns-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .filter-dropdown-item {
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1fr);
+        align-items: center;
+        gap: 8px;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -981,21 +1063,23 @@ events.html
 
 
 
-      <!-- Category Filter Pills (5 Streamlined Guest Buckets) -->
-      <div class="category-pills-row" id="categoryPillsContainer">
-        <button type="button" class="cat-btn active" data-category="all">All Categories</button>
-        <button type="button" class="cat-btn" data-category="music">Live Music</button>
-        <button type="button" class="cat-btn" data-category="theater">Arts & Theater</button>
-        <button type="button" class="cat-btn" data-category="festivals">Festivals & Traditions</button>
-        <button type="button" class="cat-btn" data-category="food">Food, Wine & Markets</button>
-        <button type="button" class="cat-btn" data-category="sports">Sports & Outdoors</button>
-      </div>
+      <!-- Uniform Category, Venue & Sort Dropdowns -->
+      <div class="filter-dropdowns-grid">
+        <div class="filter-dropdown-item">
+          <label class="filter-dropdown-label" for="categorySelect">Category:</label>
+          <select id="categorySelect" class="filter-dropdown-select">
+            <option value="all">All Categories</option>
+            <option value="music">Live Music</option>
+            <option value="theater">Arts &amp; Theater</option>
+            <option value="festivals">Festivals &amp; Traditions</option>
+            <option value="food">Food, Wine &amp; Markets</option>
+            <option value="sports">Sports &amp; Outdoors</option>
+          </select>
+        </div>
 
-      <!-- Secondary Filters: Venue & Sort -->
-      <div class="filter-sub-row">
-        <div class="venue-filter-wrap">
-          <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--p-sage);">Venue Area:</span>
-          <select id="venueSelect" class="venue-select">
+        <div class="filter-dropdown-item">
+          <label class="filter-dropdown-label" for="venueSelect">Venue Area:</label>
+          <select id="venueSelect" class="filter-dropdown-select">
             <option value="all">All Venues & Neighborhoods</option>
             <option value="downtown">Historic Downtown & French Quarter</option>
             <option value="gaillard">Charleston Gaillard Center (Calhoun St)</option>
@@ -1008,9 +1092,9 @@ events.html
           </select>
         </div>
 
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--p-sage);">Sort:</span>
-          <select id="sortSelect" class="sort-select">
+        <div class="filter-dropdown-item">
+          <label class="filter-dropdown-label" for="sortSelect">Sort:</label>
+          <select id="sortSelect" class="filter-dropdown-select">
             <option value="date_asc">Date (Chronological)</option>
             <option value="date_desc">Date (Furthest Out)</option>
             <option value="name_asc">Event Name (A to Z)</option>
@@ -3699,7 +3783,7 @@ events.html
       const activeFilterDesc = document.getElementById('activeFilterDesc');
       const clearAllFiltersBtn = document.getElementById('clearAllFiltersBtn');
       const backToTopBtn = document.getElementById('backToTopBtn');
-      const categoryPillsContainer = document.getElementById('categoryPillsContainer');
+      const categorySelect = document.getElementById('categorySelect');
 
       // Date Helper Functions
       function parseIsoDate(str) {
@@ -3982,7 +4066,7 @@ events.html
         venueSelect.value = 'all';
         sortSelect.value = 'date_asc';
 
-        document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.category === 'all'));
+        if (categorySelect) categorySelect.value = 'all';
 
         render();
       }
@@ -4009,14 +4093,12 @@ events.html
 
 
 
-      categoryPillsContainer.addEventListener('click', (e) => {
-        const btn = e.target.closest('.cat-btn');
-        if (!btn) return;
-        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentCategory = btn.dataset.category;
-        render();
-      });
+      if (categorySelect) {
+        categorySelect.addEventListener('change', (e) => {
+          currentCategory = e.target.value;
+          render();
+        });
+      }
 
       venueSelect.addEventListener('change', (e) => {
         currentVenue = e.target.value;
@@ -4064,11 +4146,9 @@ events.html
             endDateInput.value = toLocalYMD(parsedEnd);
           }
         }
-        if (cat) {
-          currentCategory = cat;
-          document.querySelectorAll('.cat-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.category.toLowerCase() === cat.toLowerCase());
-          });
+        if (cat && categorySelect) {
+          currentCategory = cat.toLowerCase();
+          categorySelect.value = currentCategory;
         }
         if (q) {
           searchQuery = q;
