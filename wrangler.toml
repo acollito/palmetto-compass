@@ -1,5 +1,8 @@
-name = "palmetto-compass"
-compatibility_date = "2024-09-23"
-
-[assets]
-directory = "."
+{
+  "name": "palmetto-compass",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2"
+  }
+}
