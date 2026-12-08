@@ -270,7 +270,7 @@ function buildStayEventsSvg(events, startIso, endIso, hasExplicitDates) {
           <text x="107" y="56" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="20" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">${escapeXml(badge)}</text>
           <text x="204" y="47" font-family="Cinzel" font-size="27" font-weight="700" fill="#4B5D4C">${title}</text>
           <text x="204" y="79" font-family="Plus Jakarta Sans" font-size="20" font-weight="400" fill="#6E816F">${meta}</text>
-          <text x="${width - 36}" y="58" text-anchor="end" font-family="Plus Jakarta Sans" font-size="20" font-weight="700" fill="#1E4E79">Details &rarr;</text>
+          <text x="${width - 36}" y="58" text-anchor="end" font-family="Plus Jakarta Sans" font-size="20" font-weight="700" fill="#1E4E79">Details &#8594;</text>
         </g>
       `;
     })
@@ -291,7 +291,7 @@ function buildStayEventsSvg(events, startIso, endIso, hasExplicitDates) {
       ${rowsSvg}
 
       <line x1="36" y1="${height - footerHeight}" x2="${width - 36}" y2="${height - footerHeight}" stroke="#E3EAE1" stroke-width="2" />
-      <text x="${width / 2}" y="${height - 15}" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="17" font-weight="700" fill="#1E4E79" letter-spacing="1.2">TAP TO EXPLORE THE FULL 140+ EVENT CALENDAR &rarr;</text>
+      <text x="${width / 2}" y="${height - 15}" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="17" font-weight="700" fill="#1E4E79" letter-spacing="1.2">TAP TO EXPLORE THE FULL 140+ EVENT CALENDAR &#8594;</text>
     </svg>
   `;
 }
