@@ -1,8 +1,7 @@
-{
-  "name": "palmetto-compass",
-  "version": "1.0.0",
-  "type": "module",
-  "dependencies": {
-    "@resvg/resvg-wasm": "^2.6.2"
-  }
-}
+name = "palmetto-compass"
+main = "src/index.js"
+compatibility_date = "2024-12-01"
+
+[assets]
+directory = "./"
+binding = "ASSETS"
