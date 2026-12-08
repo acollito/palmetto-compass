@@ -8,12 +8,8 @@ const SHEET_GVIZ_URL =
 
 const BLOCKED_TERMS = ['bulldog', 'palmetto carriage works', 'schooner pride'];
 
-// Font URLs cached in Cloudflare Edge Cache for crisp typography in @resvg/resvg-wasm
-const FONT_URLS = {
-  regular: 'https://cdn.jsdelivr.net/gh/googlefonts/plus-jakarta-sans@main/fonts/ttf/PlusJakartaSans-Regular.ttf',
-  bold: 'https://cdn.jsdelivr.net/gh/googlefonts/plus-jakarta-sans@main/fonts/ttf/PlusJakartaSans-Bold.ttf',
-  serif: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/cinzel/static/Cinzel-Bold.ttf',
-};
+const GOOGLE_FONTS_CSS_URL =
+  'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&family=Cinzel:wght@700';
 
 export default {
   async fetch(request, env, ctx) {
@@ -67,7 +63,6 @@ async function handleStayEventsPng(request, url, ctx) {
     return new Response(pngBuffer, {
       headers: {
         'Content-Type': 'image/png',
-        // Cache for 1 hour per unique checkin/checkout pair
         'Cache-Control': 'public, max-age=3600',
       },
     });
@@ -188,10 +183,8 @@ function normalizeSheetDate(val) {
 }
 
 function pickTopStayEvents(events, startIso, endIso, limit = 3) {
-  // Overlap check: eventStart <= stayEnd AND eventEnd >= stayStart
   let matching = events.filter((ev) => ev.startDate <= endIso && ev.endDate >= startIso);
 
-  // Fallback to upcoming events from startIso if fewer than 3 overlap
   if (matching.length < limit) {
     const upcoming = events.filter((ev) => ev.endDate >= startIso);
     const seen = new Set(matching.map((e) => `${e.name}|${e.startDate}`));
@@ -207,7 +200,6 @@ function pickTopStayEvents(events, startIso, endIso, limit = 3) {
   const dayDiff = (a, b) =>
     Math.round((new Date(`${b}T12:00:00Z`) - new Date(`${a}T12:00:00Z`)) / 86400000);
 
-  // Rank: events starting during the stay first, shorter-run special events above multi-month runs
   matching.sort((a, b) => {
     const aStartsInStay = a.startDate >= startIso && a.startDate <= endIso ? 0 : 1;
     const bStartsInStay = b.startDate >= startIso && b.startDate <= endIso ? 0 : 1;
@@ -306,23 +298,45 @@ function buildStayEventsSvg(events, startIso, endIso, hasExplicitDates) {
 
 async function loadFonts(ctx) {
   const cache = caches.default;
-  const loadOne = async (fontUrl) => {
-    const req = new Request(fontUrl);
-    let res = await cache.match(req);
-    if (!res) {
-      const upstream = await fetch(fontUrl);
-      if (!upstream.ok) throw new Error(`Font fetch failed: ${fontUrl}`);
-      res = new Response(await upstream.arrayBuffer(), {
-        headers: { 'Cache-Control': 'public, max-age=604800' },
-      });
-      ctx.waitUntil(cache.put(req, res.clone()));
-    }
-    return new Uint8Array(await res.arrayBuffer());
-  };
+  const cssReq = new Request(GOOGLE_FONTS_CSS_URL);
+  let cssRes = await cache.match(cssReq);
 
-  return Promise.all([
-    loadOne(FONT_URLS.regular),
-    loadOne(FONT_URLS.bold),
-    loadOne(FONT_URLS.serif),
-  ]);
+  if (!cssRes) {
+    const upstreamCss = await fetch(GOOGLE_FONTS_CSS_URL, {
+      headers: { 'User-Agent': 'curl/8.0' },
+    });
+    if (!upstreamCss.ok) {
+      throw new Error(`Google Fonts CSS fetch failed (${upstreamCss.status})`);
+    }
+    const cssText = await upstreamCss.text();
+    cssRes = new Response(cssText, {
+      headers: { 'Cache-Control': 'public, max-age=604800' },
+    });
+    ctx.waitUntil(cache.put(cssReq, cssRes.clone()));
+  }
+
+  const css = await cssRes.text();
+  const fontUrls = [...css.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+\.ttf)\)/g)].map(
+    (m) => m[1]
+  );
+
+  if (fontUrls.length === 0) {
+    throw new Error('No .ttf font URLs found in Google Fonts CSS');
+  }
+
+  return Promise.all(
+    fontUrls.map(async (fontUrl) => {
+      const req = new Request(fontUrl);
+      let res = await cache.match(req);
+      if (!res) {
+        const upstream = await fetch(fontUrl);
+        if (!upstream.ok) throw new Error(`Font fetch failed: ${fontUrl}`);
+        res = new Response(await upstream.arrayBuffer(), {
+          headers: { 'Cache-Control': 'public, max-age=604800' },
+        });
+        ctx.waitUntil(cache.put(req, res.clone()));
+      }
+      return new Uint8Array(await res.arrayBuffer());
+    })
+  );
 }
