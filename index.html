@@ -1704,9 +1704,9 @@
         Your physical Palmetto room key unlocks exclusive discounts, complimentary treats, and special guest hospitality across the city.
       </div>
       <div class="modal-features">
-        <div><strong>🗝️ Show Your Physical Room Key:</strong> Present your Palmetto key card when ordering or paying at any partner business to instantly receive your guest perk.</div>
-        <div><strong>✨ Preferred Local Partners:</strong> From chef-driven Lowcountry dining and historic cocktail lounges to boutiques and tours, our partners are hand-picked to elevate your Charleston stay.</div>
-        <div><strong>📍 Partner Details on the Map:</strong> Look for the gold crossed-keys pins on the map. Tap any partner to see their specific guest perk, address, and walking directions.</div>
+        <div><strong>Show Your Physical Room Key:</strong> Present your Palmetto key card when ordering or paying at any partner business to instantly receive your guest perk.</div>
+        <div><strong>Preferred Local Partners:</strong> From chef-driven Lowcountry dining and historic cocktail lounges to boutiques and tours, our partners are hand-picked to elevate your Charleston stay.</div>
+        <div><strong>Partner Details on the Map:</strong> Look for the gold crossed-keys pins on the map. Tap any partner to see their specific guest perk, address, and walking directions.</div>
         
       </div>
       <button class="modal-submit" id="dismissGuideBtn">Explore Partner Locations</button>
@@ -1731,7 +1731,7 @@
         <div style="background:#F7F5EE; border:1px solid #E5DFD3; border-radius:8px; padding:10px 12px; margin-bottom:14px;">
           <div style="font-size:0.68rem; text-transform:uppercase; font-weight:700; color:#8C6B1B; letter-spacing:0.5px; margin-bottom:2px;">Selected Restaurant</div>
           <div id="diningVenueName" style="font-size:1rem; font-weight:700; color:#2D3A2E;">Restaurant Name</div>
-          <div id="diningVenuePerk" style="font-size:0.75rem; color:#3E4D3F; margin-top:3px; display:none;">🗝️ Exclusive Palmetto Room Key Perk Included</div>
+          <div id="diningVenuePerk" style="font-size:0.75rem; color:#3E4D3F; margin-top:3px; display:none;">Exclusive Palmetto Room Key Perk Included</div>
         </div>
 
         <!-- Date & Time Row -->
@@ -1796,7 +1796,7 @@
 
         <!-- Submit Button -->
         <button type="submit" id="diningSubmitBtn" style="width:100%; background:#2D3A2E; color:#FFFFFF; border:none; padding:12px; border-radius:8px; font-size:0.84rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:all 0.2s ease; box-shadow:0 4px 12px rgba(45, 58, 46, 0.25);">
-          <span>🛎️ Request Table via Palmetto Concierge</span>
+          <span>Request Table via Palmetto Concierge</span>
         </button>
 
         <!-- Direct Text Fallback -->
@@ -1873,8 +1873,7 @@
         <div style="margin-bottom:16px;">
           <label style="display:block; font-size:0.75rem; font-weight:700; color:#2D3A2E; margin-bottom:4px;">Upload a Photo (Optional)</label>
           <div id="suggestDropzone" onclick="document.getElementById('suggestFileInput').click()" style="border:1.5px dashed #C5A059; border-radius:8px; padding:12px; text-align:center; background:#FAF8F5; cursor:pointer; transition:all 0.2s;">
-            <div style="font-size:1.3rem; margin-bottom:2px;">📷</div>
-            <div style="font-size:0.78rem; font-weight:600; color:#2D3A2E;">Click to attach a photo from your phone or camera</div>
+                        <div style="font-size:0.78rem; font-weight:600; color:#2D3A2E;">Click to attach a photo from your phone or camera</div>
             <div style="font-size:0.70rem; color:#708771; margin-top:2px;">Supports JPG, PNG, WEBP, HEIC (Auto-optimized)</div>
           </div>
           <input type="file" id="suggestFileInput" accept="image/*" style="display:none;" onchange="handleSuggestFile(event)" />
@@ -1888,7 +1887,7 @@
 
         <!-- Submit Button -->
         <button type="submit" id="suggestSubmitBtn" style="width:100%; background:#2D3A2E; color:#FFFFFF; border:none; padding:12px; border-radius:8px; font-size:0.84rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:all 0.2s ease; box-shadow:0 4px 12px rgba(45, 58, 46, 0.25);">
-          <span>✨ Submit Discovery</span>
+          <span>Submit Discovery</span>
         </button>
       </form>
 
@@ -2243,7 +2242,7 @@
       
       const perkEl = document.getElementById('diningVenuePerk');
       if (venuePerk && venuePerk.trim().length > 2) {
-        perkEl.textContent = '🗝️ ' + venuePerk;
+        perkEl.textContent = venuePerk;
         perkEl.style.display = 'block';
       } else {
         perkEl.style.display = 'none';
@@ -2271,7 +2270,7 @@
       
       const btn = document.getElementById('diningSubmitBtn');
       btn.disabled = false;
-      btn.innerHTML = '<span>🛎️ Request Table via Palmetto Concierge</span>';
+      btn.innerHTML = '<span>Request Table via Palmetto Concierge</span>';
 
       document.getElementById('diningModal').classList.add('active');
     };
@@ -2289,7 +2288,7 @@
       e.preventDefault();
       const btn = document.getElementById('diningSubmitBtn');
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳ Sending Request to Concierge...</span>';
+      btn.innerHTML = '<span>Sending Request to Concierge...</span>';
 
       const venue = document.getElementById('diningVenueName').textContent;
       const guestName = document.getElementById('diningGuestName').value.trim();
@@ -2347,7 +2346,7 @@
 
       const btn = document.getElementById('suggestSubmitBtn');
       btn.disabled = false;
-      btn.innerHTML = '<span>✨ Submit Discovery</span>';
+      btn.innerHTML = '<span>Submit Discovery</span>';
 
       document.getElementById('suggestModal').classList.add('active');
     };
@@ -2410,7 +2409,7 @@
       e.preventDefault();
       const btn = document.getElementById('suggestSubmitBtn');
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳ Submitting Discovery...</span>';
+      btn.innerHTML = '<span>Submitting Discovery...</span>';
 
       const payload = {
         action: 'submitGuestRecommendation',
@@ -2502,72 +2501,70 @@
     
     function buildHotelCardContent() {
       let html = '';
-      
-      // Category Badge
-      html += '<div class="card-cat-badge badge-keys" style="background:#FAF3DE; color:#8C6B1B; border:1px solid #E8D5A3;">';
-      html += '  <span style="font-size:0.92rem;">🗝️</span> Home Base &bull; French Quarter Luxury';
+
+      // Eyebrow Label
+      html += '<div style="font-size:0.7rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:#8C6B1B; margin-bottom:6px;">';
+      html += '  Home Base &bull; French Quarter';
       html += '</div>';
 
       // Title
-      html += '<h2 class="card-title">The Palmetto Hotel</h2>';
+      html += '<h2 class="card-title" style="margin-bottom:8px;">The Palmetto Hotel</h2>';
 
       // Location & Contact
-      html += '<div class="card-address">';
-      html += '  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 C8.13 2 5 5.13 5 9 C5 14.25 12 22 12 22 C12 22 19 14.25 19 9 C19 5.13 15.87 2 12 2 Z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+      html += '<div class="card-address" style="margin-bottom:4px;">';
+      html += '  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 C8.13 2 5 5.13 5 9 C5 14.25 12 22 12 22 C12 22 19 14.25 19 9 C19 5.13 15.87 2 12 2 Z"/><circle cx="12" cy="9" r="2.5"/></svg>';
       html += '  <span>194 East Bay Street, Charleston, SC 29401</span>';
       html += '</div>';
-      
+
       html += '<div class="card-proximity">';
       html += '  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
-      html += '  <a href="tel:+18438233604" style="color:inherit; text-decoration:none;">(843) 823-3604 &bull; 24/7 Concierge & Front Desk</a>';
+      html += '  <a href="tel:+18438233604" style="color:inherit; text-decoration:none;">(843) 823-3604 &bull; 24/7 Front Desk &amp; Concierge</a>';
       html += '</div>';
 
-      html += '<div class="card-divider"></div>';
+      html += '<div style="height:1px; background:#E5E0D5; margin:16px 0;"></div>';
 
-      // Signature Property Highlights
-      html += '<div class="card-perk-box">';
-      html += '  <div class="card-box-header">🗝️ Keys to Charleston Anchor</div>';
-      html += '  <div class="card-box-body">Your physical room key unlocks VIP perks, free desserts, and exclusive discounts at 30+ curated dining, boutique, and tour partners across the city.</div>';
+      // Keys to Charleston Section (unboxed editorial)
+      html += '<div style="margin-bottom:16px;">';
+      html += '  <div style="font-size:0.7rem; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#8C6B1B; margin-bottom:5px;">Keys to Charleston</div>';
+      html += '  <div style="font-size:0.84rem; line-height:1.5; color:#2D312E;">Show your room key at participating restaurants, boutiques, and tours around town for complimentary items and preferred rates.</div>';
       html += '</div>';
 
-      html += '<div class="card-tip-box">';
-      html += '  <div class="card-box-header">✨ Property Highlights & House Amenities</div>';
-      html += '  <div class="card-box-body" style="display:flex; flex-direction:column; gap:6px;">';
-      html += '    <div><strong>🍸 The Palmetto Lobby Bar:</strong> Bespoke craft cocktail program, rare bourbon collection, and evening social hour.</div>';
-      html += '    <div><strong>🚲 Custom Cruiser Fleet:</strong> Complimentary house bicycles for self-guided historic district exploration.</div>';
-      html += '    <div><strong>☕ Artisanal Breakfast:</strong> Daily continental breakfast, fresh fruit, and craft espresso in the lobby.</div>';
-      html += '    ';
+      html += '<div style="height:1px; background:#E5E0D5; margin:16px 0;"></div>';
+
+      // Property Highlights (unboxed editorial)
+      html += '<div style="margin-bottom:16px;">';
+      html += '  <div style="font-size:0.7rem; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#3E4D3F; margin-bottom:8px;">At the Hotel</div>';
+      html += '  <div style="display:flex; flex-direction:column; gap:8px; font-size:0.84rem; line-height:1.45; color:#2D312E;">';
+      html += '    <div><strong style="color:#2D312E;">The Palmetto Lobby Bar:</strong> Craft cocktails, rare bourbon, and evening social hour.</div>';
+      html += '    <div><strong style="color:#2D312E;">Cruiser Bicycles:</strong> Complimentary house bikes for exploring the historic district.</div>';
+      html += '    <div><strong style="color:#2D312E;">Morning Breakfast:</strong> Daily continental breakfast, fresh fruit, and espresso in the lobby.</div>';
       html += '  </div>';
       html += '</div>';
 
-      // Marketing & Partnership Opportunities
-      html += '<div class="hotel-marketing-section">';
-      html += '  <div class="hotel-marketing-header">📈 Partnership & Marketing Opportunities</div>';
-      html += '  <div class="hotel-marketing-item"><strong>🤝 Keys to Charleston Partners:</strong> Showcase your local venue to thousands of verified arriving hotel guests via automated pre-arrival campaigns.</div>';
-      html += '  <div class="hotel-marketing-item"><strong>📅 Event Submissions:</strong> Connect your festival, theater run, or concert to <em>The Lowcountry Scene</em> digital calendar.</div>';
-      html += '  <div class="hotel-marketing-item"><strong>📸 Social & Content:</strong> Tag <a href="https://www.instagram.com/palmettohotelcharleston/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;" title="Visit @palmettohotelcharleston on Instagram"><code>@palmettohotelcharleston</code></a> &amp; <code>#PalmettoCompass</code> for guest feature collaborations.</div>';
-      html += '</div>';
+      html += '<div style="height:1px; background:#E5E0D5; margin:16px 0;"></div>';
 
-      // Action Buttons (Navigate Back + Concierge + Book Direct)
+      // Action Buttons
       const hotelDirectionsUrl = 'https://www.google.com/maps/dir/?api=1&destination=The+Palmetto+Hotel,+194+East+Bay+St,+Charleston,+SC+29401';
       html += '<div style="display:flex; flex-direction:column; gap:8px; width:100%;">';
-      html += '  <a class="card-action-btn card-directions-btn" href="' + hotelDirectionsUrl + '" target="_blank" rel="noopener" title="Get walking or driving directions from your location back to The Palmetto Hotel">';
-      html += '    <span>Navigate Back to Hotel (Directions)</span>';
+      html += '  <a class="card-action-btn card-directions-btn" href="' + hotelDirectionsUrl + '" target="_blank" rel="noopener" title="Get walking or driving directions back to The Palmetto Hotel">';
+      html += '    <span>Directions Back to Hotel</span>';
       html += '  </a>';
-
-      html += '  <a class="card-action-btn hotel-action-btn-primary" href="https://palmettohotelcharleston.com" target="_blank" rel="noopener" title="Official Hotel Website & Direct Reservations">';
+      html += '  <a class="card-action-btn hotel-action-btn-primary" href="https://palmettohotelcharleston.com" target="_blank" rel="noopener" title="Official Hotel Website and Direct Reservations">';
       html += '    <span>Book Direct</span>';
       html += '  </a>';
-
       html += '  <button class="card-action-btn card-menu-btn hotel-mobile-text-btn" onclick="openConciergeText(\'The Palmetto Hotel\')" style="cursor:pointer;" title="Text The Palmetto Concierge Desk">';
       html += '    <span>Text Concierge: (843) 994-2302</span>';
       html += '  </button>';
-      html += '  <a class="card-action-btn card-menu-btn" href="submit-event.html" target="_blank" rel="noopener" title="Submit local event or partner promotion">';
-      html += '    <span>+ Submit Partner Promotion / Event</span>';
-      html += '  </a>';
-      html += '  <a class="card-action-btn card-menu-btn" href="partner.html" target="_blank" rel="noopener" title="Apply to become a Keys to Charleston Partner Brand">';
-      html += '    <span>Apply to Become a Partner Brand</span>';
-      html += '  </a>';
+      html += '</div>';
+
+      // Quiet Footer Links (social + partner)
+      html += '<div style="margin-top:16px; padding-top:12px; border-top:1px solid #ECE8E0; text-align:center; font-size:0.74rem; color:#646A66; line-height:1.6;">';
+      html += '  <div>Share your stay with <a href="https://www.instagram.com/palmettohotelcharleston/" target="_blank" rel="noopener" style="color:#3E4D3F; font-weight:600; text-decoration:none;">@palmettohotelcharleston</a> &bull; #PalmettoCompass</div>';
+      html += '  <div style="margin-top:4px;">';
+      html += '    <a href="partner.html" target="_blank" rel="noopener" style="color:#646A66; text-decoration:underline;">Local business? Partner with us</a>';
+      html += '    <span style="margin:0 6px; color:#C8C2B8;">&bull;</span>';
+      html += '    <a href="submit-event.html" target="_blank" rel="noopener" style="color:#646A66; text-decoration:underline;">Submit an event</a>';
+      html += '  </div>';
       html += '</div>';
 
       return html;
@@ -2743,7 +2740,7 @@ function openPlaceCard(item) {
       }
 
       if (filtered.length === 0) {
-        listModalBody.innerHTML = '<div style="text-align:center; padding:36px 20px; color:#646A66;"><div style="font-size:2rem; margin-bottom:8px;">🔍</div><div style="font-family:Cinzel, Georgia, serif; font-size:1.1rem; color:#2D3A2E; margin-bottom:6px;">No spots found matching "' + escapeHtml(filterQuery) + '"</div><div style="font-size:0.80rem;">Try searching for a different term or clear the filter.</div></div>';
+        listModalBody.innerHTML = '<div style="text-align:center; padding:36px 20px; color:#646A66;"><div style="font-family:Cinzel, Georgia, serif; font-size:1.1rem; color:#2D3A2E; margin-bottom:6px;">No spots found matching "' + escapeHtml(filterQuery) + '"</div><div style="font-size:0.80rem;">Try searching for a different term or clear the filter.</div></div>';
         return;
       }
 
@@ -2767,7 +2764,7 @@ function openPlaceCard(item) {
         htmlCards += '<div class="list-item-card">';
         htmlCards += '  <div class="list-item-top">';
         htmlCards += '    <span class="list-item-cat ' + (isKeys ? 'keys-cat' : '') + '">';
-        if (isKeys) htmlCards += '🗝️ ';
+        
         htmlCards += escapeHtml(catDisplay);
         htmlCards += '    </span>';
         if (proximity) {
@@ -2792,7 +2789,7 @@ function openPlaceCard(item) {
         const listPerk = item.perk || (suggestions.find(s => s.perk && s.perk.length > 3) ? suggestions.find(s => s.perk && s.perk.length > 3).perk : '');
         if (isKeys && listPerk) {
           htmlCards += '  <div class="list-item-perk">';
-          htmlCards += '    <strong>🗝️ Palmetto Room Key Perk</strong>';
+          htmlCards += '    <strong>Palmetto Room Key Perk</strong>';
           htmlCards += '    <div>' + escapeHtml(listPerk) + '</div>';
           htmlCards += '  </div>';
         }
@@ -2958,7 +2955,7 @@ function openPlaceCard(item) {
       // Category Pill
       html += '<div class="card-cat-badge ' + (isKeys ? 'badge-keys' : '') + '">';
       if (isKeys) {
-        html += '<span style="font-size:0.92rem;">🗝️</span> ';
+        
       }
       html += (catDisplay || (isKeys ? 'Keys to Charleston Partner' : 'Curated Spot'));
       html += '</div>';
@@ -3008,7 +3005,7 @@ function openPlaceCard(item) {
           perkText = 'Exclusive guest discount or perk when presenting your Palmetto room key';
         }
         html += '<div class="card-perk-box">';
-        html += '  <div class="card-box-header">🗝️ Exclusive Guest Perk</div>';
+        html += '  <div class="card-box-header">Exclusive Guest Perk</div>';
         html += '  <div class="card-box-body">' + escapeHtml(perkText) + '</div>';
         html += '  <div style="font-size:0.75rem; color:#847248; margin-top:5px; font-weight:500;">Show your physical Palmetto Hotel room key to redeem.</div>';
         html += '</div>';
@@ -3055,7 +3052,7 @@ function openPlaceCard(item) {
             html += '      <div class="card-submitter">Recommended by <strong>' + escapeHtml(s.submitter) + '</strong></div>';
           }
           html += '      <div class="card-tip-box">';
-          html += '        <div class="card-box-header">✨ Local Insider Tip</div>';
+          html += '        <div class="card-box-header">Local Insider Tip</div>';
           html += '        <div class="card-box-body">' + escapeHtml(s.tip) + '</div>';
           html += '      </div>';
           if (s.photo) {
@@ -3077,7 +3074,7 @@ function openPlaceCard(item) {
           html += '<div class="card-submitter">Recommended by <strong>' + escapeHtml(s.submitter) + '</strong></div>';
         }
         html += '<div class="card-tip-box">';
-        html += '  <div class="card-box-header">✨ Local Insider Tip</div>';
+        html += '  <div class="card-box-header">Local Insider Tip</div>';
         html += '  <div class="card-box-body">' + escapeHtml(s.tip) + '</div>';
         html += '</div>';
         if (s.photo) {
