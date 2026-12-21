@@ -1244,7 +1244,6 @@
     <div class="footer-desc">194 East Bay Street &bull; Charleston, South Carolina 29401</div>
     <div class="footer-links">
       <a href="index.html">Palmetto Compass Map</a>
-      <a href="guest.html">Guest Discoveries Form</a>
       <span class="footer-sep">&bull;</span>
       <a href="submit-event.html">Partner Event Portal</a>
       <a href="https://docs.google.com/spreadsheets/d/1S-k9hNJMkusyw0WF81AvKDE1inbiaDe6foEdM0zdQdU/edit" target="_blank">Live Events Sheet</a>
@@ -3963,7 +3962,7 @@
 
         if (catKey === 'sports') {
           return catRaw.includes('sport') || catRaw.includes('outdoors') ||
-                 / (hockey|baseball|stingrays|riverdogs|marathon|5k|bridge run|turkey trot|tennis) /.test(text);
+                 /(hockey|baseball|stingrays|riverdogs|marathon|5k|bridge run|turkey trot|tennis)/.test(text);
         }
 
         if (catKey === 'food') {
