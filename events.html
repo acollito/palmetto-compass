@@ -4123,7 +4123,7 @@
             <article class="event-card">
               <div>
                 <div class="card-top-badges">
-                  <span class="badge-date">${dateStr}</span>
+                  ${dateStr ? `<span class="badge-date">${dateStr}</span>` : ''}
                   <span class="badge-cat">${escapeHtml(ev.category || 'Event')}</span>
                 </div>
                 <h3 class="card-title">${escapeHtml(ev.name)}</h3>
@@ -4286,7 +4286,10 @@
             
             const getVal = (idx) => {
               if (!c[idx]) return '';
-              if (c[idx].f !== undefined && c[idx].f !== null) return String(c[idx].f).trim();
+              if (c[idx].f !== undefined && c[idx].f !== null) {
+                const fv = String(c[idx].f).trim();
+                if (fv !== '') return fv;
+              }
               if (c[idx].v !== undefined && c[idx].v !== null) return String(c[idx].v).trim();
               return '';
             };
@@ -4309,18 +4312,31 @@
             const ticket = getVal(6);
             const link = getVal(7);
 
-            // Format dates if in Date(YYYY, M, D) format
+            // Format dates from Date(YYYY, M, D), Excel/Sheets serial numbers (e.g. 46374), or string formats
             const parseDateObj = (val) => {
-              if (val.startsWith('Date(')) {
-                const parts = val.replace('Date(', '').replace(')', '').split(',');
+              if (!val) return '';
+              const s = String(val).trim();
+              if (s.startsWith('Date(')) {
+                const parts = s.replace('Date(', '').replace(')', '').split(',');
                 if (parts.length >= 3) {
                   const y = parts[0].trim();
-                  const m = String(parseInt(parts[1].trim()) + 1).padStart(2, '0');
-                  const d = String(parseInt(parts[2].trim())).padStart(2, '0');
+                  const m = String(parseInt(parts[1].trim(), 10) + 1).padStart(2, '0');
+                  const d = String(parseInt(parts[2].trim(), 10)).padStart(2, '0');
                   return `${y}-${m}-${d}`;
                 }
               }
-              return val;
+              if (/^\d{5}(?:\.\d+)?$/.test(s)) {
+                const serial = Math.floor(parseFloat(s));
+                if (serial > 40000 && serial < 70000) {
+                  const epoch = Date.UTC(1899, 11, 30);
+                  const dt = new Date(epoch + serial * 86400000);
+                  const y = dt.getUTCFullYear();
+                  const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+                  const d = String(dt.getUTCDate()).padStart(2, '0');
+                  return `${y}-${m}-${d}`;
+                }
+              }
+              return s;
             };
 
             startDate = parseDateObj(startDate);
