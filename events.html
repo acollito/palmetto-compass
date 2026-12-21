@@ -4365,11 +4365,111 @@
         }
       };
 
-      function syncLiveSheet() {
-        // GViz JSONP request is not subject to CORS
-        const script = document.createElement('script');
-        script.src = 'https://docs.google.com/spreadsheets/d/1S-k9hNJMkusyw0WF81AvKDE1inbiaDe6foEdM0zdQdU/gviz/tq?tqx=responseHandler:handleLiveSheetData&headers=1&_t=' + Date.now();
-        document.body.appendChild(script);
+      function parseCsvRows(text) {
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(field.trim());
+              field = '';
+            } else if (ch === '\n') {
+              row.push(field.trim());
+              rows.push(row);
+              row = [];
+              field = '';
+            } else if (ch !== '\r') {
+              field += ch;
+            }
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field.trim());
+          rows.push(row);
+        }
+        return rows;
+      }
+
+      function normalizeDateCell(val) {
+        if (!val) return '';
+        const s = String(val).trim();
+        if (/^\d{5}(?:\.\d+)?$/.test(s)) {
+          const serial = Math.floor(parseFloat(s));
+          if (serial > 40000 && serial < 70000) {
+            const dt = new Date(Date.UTC(1899, 11, 30) + serial * 86400000);
+            const y = dt.getUTCFullYear();
+            const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+            const d = String(dt.getUTCDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+          }
+        }
+        return s;
+      }
+
+      async function syncLiveSheet() {
+        try {
+          // Use CSV export endpoint (CORS: *) so mixed-type date columns never drop text dates as null
+          const url = 'https://docs.google.com/spreadsheets/d/1S-k9hNJMkusyw0WF81AvKDE1inbiaDe6foEdM0zdQdU/export?format=csv&_t=' + Date.now();
+          const resp = await fetch(url, { cache: 'no-store' });
+          if (!resp.ok) return;
+          const csvText = await resp.text();
+          const rows = parseCsvRows(csvText);
+          if (rows.length < 2) return;
+
+          const parsed = [];
+          const blocked = ['bulldog', 'palmetto carriage works', 'schooner pride'];
+
+          for (let i = 1; i < rows.length; i++) {
+            const c = rows[i];
+            if (!c || c.length < 9) continue;
+
+            const name = (c[0] || '').trim();
+            if (!name || name.toLowerCase() === 'event name') continue;
+
+            const active = (c[8] || '').trim().toLowerCase();
+            if (active !== 'yes') continue;
+
+            if (blocked.some(b => name.toLowerCase().includes(b))) continue;
+
+            const startDate = normalizeDateCell(c[2] || '');
+            const endDate = normalizeDateCell(c[3] || '');
+
+            parsed.push({
+              name: name,
+              category: (c[1] || '').trim(),
+              startDate: startDate,
+              endDate: endDate,
+              venue: (c[4] || '').trim(),
+              tip: (c[5] || '').trim(),
+              ticket: (c[6] || '').trim(),
+              link: (c[7] || '').trim(),
+              active: 'Yes'
+            });
+          }
+
+          if (parsed.length > 5) {
+            allEvents = parsed;
+            render();
+            console.log('Successfully synced live events from Google Sheet CSV. Active count: ' + allEvents.length);
+          }
+        } catch (err) {
+          console.log('Live sync note:', err.message);
+        }
       }
 
       setTimeout(syncLiveSheet, 150);
