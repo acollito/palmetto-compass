@@ -7,6 +7,7 @@
   <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>The Palmetto Compass — Curated Charleston</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233E4D3F'/%3E%3Cpath d='M32 8 L38.5 25.5 L56 32 L38.5 38.5 L32 56 L25.5 38.5 L8 32 L25.5 25.5 Z' fill='%23C5A059'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23F3E5AB'/%3E%3C/svg%3E" />
   <meta name="description" content="The Palmetto Hotel's digital concierge and interactive Charleston guide. Explore curated dining, historic landmarks, coastal beaches, local essentials, and exclusive perks unlocked with your room key." />
 
   <!-- Open Graph / iMessage, SMS & Social Preview Card -->
@@ -780,18 +781,6 @@
       transform: translateY(-1px);
       box-shadow: 0 4px 12px rgba(197, 160, 89, 0.35);
     }
-    .card-reserve-btn {
-      background: #3E4D3F;
-      color: #F3E5AB;
-      border: 1.5px solid var(--palmetto-brass);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
-    .card-reserve-btn:hover {
-      background: var(--palmetto-green);
-      color: #FFFFFF;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(197, 160, 89, 0.35);
-    }
     .card-directions-btn {
       display: inline-flex;
       align-items: center;
@@ -1439,15 +1428,6 @@
     .list-btn-directions:hover {
       background: #EAE6DF;
     }
-    .list-btn-reserve {
-      background: var(--palmetto-brass);
-      color: #FFFFFF;
-      border: 1px solid var(--palmetto-brass);
-    }
-    .list-btn-reserve:hover {
-      background: #B38E47;
-      border-color: #B38E47;
-    }
     .list-btn-menu {
       background: #F4EFE6;
       color: #745A1E;
@@ -1584,22 +1564,22 @@
       background: #3A493B !important;
       border-color: #3A493B !important;
     }
-    .card-menu-btn, .card-call-btn, .list-btn-menu, .list-btn-reserve, .recenter-btn, .list-view-btn {
+    .card-menu-btn, .card-call-btn, .list-btn-menu, .recenter-btn, .list-view-btn {
       background: #FAFAF3 !important;
       color: #3A493B !important;
       border: 1px solid #9CB09A !important;
     }
-    .card-menu-btn:hover, .card-call-btn:hover, .list-btn-menu:hover, .list-btn-reserve:hover, .recenter-btn:hover, .list-view-btn:hover {
+    .card-menu-btn:hover, .card-call-btn:hover, .list-btn-menu:hover:hover, .recenter-btn:hover, .list-view-btn:hover {
       background: #C2D3BF !important;
       color: #2B362C !important;
       border-color: #8FA58D !important;
     }
-    .card-reserve-btn, .card-website-btn {
+    .card-website-btn {
       background: #C2D3BF !important;
       color: #2B362C !important;
       border: 1px solid #9CB09A !important;
     }
-    .card-reserve-btn:hover, .card-website-btn:hover {
+    .card-website-btn:hover {
       background: #4B5D4C !important;
       color: #FAFAF3 !important;
     }
@@ -4396,7 +4376,6 @@ function openPlaceCard(item) {
 
             fitMap();
             updateListViewButton();
-            console.log('Automated Sync: Complete. Active verified locations:', allMarkers.length);
           }
         }
 
@@ -4405,7 +4384,6 @@ function openPlaceCard(item) {
             download: true,
             header: true,
             error: function() {
-              console.log('Sheet sync silent fallback for ' + sheetType);
               checkSyncCompletion();
             },
             complete: function(res) {
@@ -4475,7 +4453,6 @@ function openPlaceCard(item) {
         syncSheet(servicesCsv, 'services');
       }
     } catch (err) {
-      console.log('Google Sheets sync idle.');
     }
     if (mapUnavailable && typeof openListModal === 'function') {
       setTimeout(() => { try { openListModal(); } catch (e) {} }, 150);
