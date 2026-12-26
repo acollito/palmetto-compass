@@ -1,3 +1,7 @@
+
+guest.html
+
+100%
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -517,12 +521,24 @@
           })
           .submitGuestRecommendation(formData);
       } else {
-        setTimeout(function(){
+        fetch('https://script.google.com/macros/s/AKfycbz_xFVv82UrWchdG8iGG9RYeAAv1sEDNsJ6tM2WqfriPDbRa2IIYXhdp2m5XQN4X80J/exec', {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(formData)
+        })
+        .then(function() {
           document.getElementById('formContainer').style.display = 'none';
           document.getElementById('successScreen').style.display = 'block';
-        }, 600);
+        })
+        .catch(function(err) {
+          alert('Submission error: ' + err);
+          btn.innerText = 'Submit Recommendation';
+          btn.disabled = false;
+        });
       }
     }
   </script>
 </body>
 </html>
+Displaying guest.html.
